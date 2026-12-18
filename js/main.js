@@ -79,8 +79,10 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         webSlides.forEach((slide) => {
-            slide.addEventListener('animationend', () => {
-                slide.classList.remove('turn-left', 'turn-right');
+            slide.addEventListener('animationend', (e) => {
+                if (e.target === slide) {
+                    slide.classList.remove('turn-left', 'turn-right');
+                }
             });
         });
 
@@ -110,4 +112,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         updateCarousel(currentSlide, false);
     }
+
+    // =========================================
+    // ABRIR ENLACES DE TARJETAS WEB
+    // =========================================
+    document.querySelectorAll('.web-project-card[data-url]').forEach((card) => {
+        card.addEventListener('click', (e) => {
+            if (e.target.closest('.carousel-btn')) return;
+            const url = card.dataset.url;
+            if (url) {
+                window.open(url, '_blank', 'noopener,noreferrer');
+            }
+        });
+    });
 });
