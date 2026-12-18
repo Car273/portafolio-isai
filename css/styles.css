@@ -597,15 +597,15 @@ ul {
 
     .web-carousel .web-project-card.is-active-slide {
         display: flex;
-        animation: cardTurnIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .web-carousel .web-project-card.turn-left {
-        animation: cardTurnFromLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Un solo giro limpio al cambiar de tarjeta */
+    .web-carousel .web-project-card.is-active-slide.turn-left {
+        animation: cardTurnFromLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .web-carousel .web-project-card.turn-right {
-        animation: cardTurnFromRight 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    .web-carousel .web-project-card.is-active-slide.turn-right {
+        animation: cardTurnFromRight 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .web-carousel-controls {
@@ -655,17 +655,12 @@ ul {
     }
 }
 
-@keyframes cardTurnIn {
-    from { opacity: 0.35; transform: rotateY(-38deg) scale(0.96); }
-    to { opacity: 1; transform: rotateY(0deg) scale(1); }
-}
-
 @keyframes cardTurnFromLeft {
-    from { opacity: 0.35; transform: rotateY(-55deg) scale(0.95); }
+    from { opacity: 0.35; transform: rotateY(-55deg) scale(0.96); }
     to { opacity: 1; transform: rotateY(0deg) scale(1); }
 }
 
 @keyframes cardTurnFromRight {
-    from { opacity: 0.35; transform: rotateY(55deg) scale(0.95); }
+    from { opacity: 0.35; transform: rotateY(55deg) scale(0.96); }
     to { opacity: 1; transform: rotateY(0deg) scale(1); }
 }
