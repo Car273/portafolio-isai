@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cotiza tu servicio | Cardelia</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="cotizador">
+    <a href="index.html" class="volver">← Volver al catálogo</a>
+    <h1>Cotiza tu servicio</h1>
+    <p class="sub">Elige lo que necesitas. Las cuentas siempre van ligadas a tu correo para que sean 100% tuyas.</p>
+
+    <div id="servicios" class="grid-servicios">
+      <button type="button" class="srv-card" data-min="400" data-max="700" data-nombre="Alta de redes + 1-2 posts">
+        <strong>Redes: Alta y arranque</strong>
+        <span>$400 – $700 MXN</span>
+        <small>Configuración en tu correo + 1–2 publicaciones.</small>
+      </button>
+
+      <button type="button" class="srv-card" data-min="1200" data-max="2200" data-nombre="Administración mensual de redes">
+        <strong>Administración mensual</strong>
+        <span>$1,200 – $2,200 / mes</span>
+        <small>Publicamos lo que nos mandes + stories.</small>
+      </button>
+
+      <button type="button" class="srv-card" data-min="2800" data-max="5000" data-nombre="Producción total (fotos + redes)">
+        <strong>Producción total</strong>
+        <span>$2,800 – $5,000+ / mes</span>
+        <small>Visita para fotos/video, diseño y calendario.</small>
+      </button>
+
+      <button type="button" class="srv-card" data-min="1500" data-max="2500" data-nombre="Sitio web / catálogo con QR">
+        <strong>Sitio web o catálogo</strong>
+        <span>$1,500 – $2,500 MXN</span>
+        <small>Versión móvil, botón WhatsApp y QR.</small>
+      </button>
+
+      <button type="button" class="srv-card" data-min="500" data-max="1200" data-nombre="Diseño de lona o impreso">
+        <strong>Lona o diseño impreso</strong>
+        <span>$500 – $1,200 MXN</span>
+        <small>Archivo listo para imprenta + QR opcional.</small>
+      </button>
+    </div>
+
+    <label class="check-promo">
+      <input type="checkbox" id="primeraVez" checked />
+      Aplicar 10% de descuento por ser mi primera vez
+    </label>
+
+    <section class="resumen">
+      <p>Rango estimado: <strong id="rangoPrecio">Selecciona un servicio</strong></p>
+      <input type="text" id="negocio" placeholder="Nombre de tu negocio (opcional)" />
+      <a id="btnWhatsapp" class="btn-wa" target="_blank" rel="noopener">Pedir cotización por WhatsApp</a>
+    </section>
+
+    <section class="ejemplos">
+      <h2>Ejemplos de lo que ya he hecho</h2>
+      <ul>
+        <li><a href="index.html#proyectos">Portafolio / demos web y 3D</a></li>
+        <li>Catálogos con QR y vistas interactivas (ajusta aquí tus links reales).</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="js/cotizador.js"></script>
+</body>
+</html>

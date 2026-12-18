@@ -14,6 +14,7 @@
     --purple-accent: #7C3AED;       /* Morado principal */
     --purple-light: #A78BFA;        /* Morado claro */
     --purple-deep: #4C1D95;         /* Morado profundo */
+    --gold-accent: #D4AF37;         /* Acento dorado puntual para CTA */
 
     --font-display: 'Space Grotesk', sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
@@ -22,7 +23,9 @@
 /* =========================================
    RESET BÁSICO
    ========================================= */
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -347,6 +350,65 @@ ul {
 }
 
 /* =========================================
+   CTA FINAL — COTIZADOR
+   ========================================= */
+.cta-cotizar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem 2rem;
+    padding: 2.25rem 2rem;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(124, 58, 237, 0.24), transparent 55%),
+        radial-gradient(circle at 12% 85%, rgba(37, 99, 235, 0.22), transparent 55%),
+        linear-gradient(135deg, #111111 0%, var(--purple-deep) 60%, var(--blue-deep) 100%);
+    color: var(--bg-color);
+    border-bottom: 1.5px solid var(--border-color);
+}
+
+.cta-cotizar p {
+    font-size: clamp(1.05rem, 2vw, 1.35rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--surface-color);
+    max-width: 46ch;
+}
+
+.btn-cotizar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink-color);
+    background: linear-gradient(135deg, var(--gold-accent) 0%, #F4E090 100%);
+    border: 1.5px solid var(--ink-color);
+    border-radius: 3px;
+    box-shadow: 4px 4px 0px var(--ink-color);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    white-space: nowrap;
+}
+
+.btn-cotizar:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--purple-light);
+    filter: brightness(1.04);
+}
+
+.btn-cotizar:active {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0px var(--ink-color);
+}
+
+.btn-cotizar:focus-visible {
+    outline: 2px solid var(--blue-light);
+    outline-offset: 3px;
+}
+
+/* =========================================
    IMÁGENES INTERACTIVAS CON AURA — SECCIÓN WEB
    ========================================= */
 .web-project-card {
@@ -583,6 +645,18 @@ ul {
         grid-template-columns: 1fr;
     }
 
+    .cta-cotizar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.75rem 1.25rem;
+    }
+
+    .btn-cotizar {
+        width: 100%;
+        white-space: normal;
+        text-align: center;
+    }
+
     .web-carousel {
         perspective: 1000px;
     }
@@ -663,4 +737,223 @@ ul {
 @keyframes cardTurnFromRight {
     from { opacity: 0.35; transform: rotateY(55deg) scale(0.96); }
     to { opacity: 1; transform: rotateY(0deg) scale(1); }
+}
+
+/* =========================================
+   COTIZADOR — SERVICIOS, 10% PRIMERA VEZ Y EJEMPLOS
+   ========================================= */
+.cotizador {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.volver {
+    width: fit-content;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.45rem 0.8rem;
+    background-color: var(--surface-color);
+    border: 1.5px solid var(--border-color);
+    border-radius: 3px;
+    transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.volver:hover {
+    background-color: var(--rustic-surface);
+    transform: translateX(-2px);
+}
+
+.cotizador h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ink-color);
+}
+
+.cotizador .sub {
+    font-size: 1rem;
+    color: var(--muted-color);
+    max-width: 60ch;
+}
+
+.grid-servicios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    border: 1.5px solid var(--border-color);
+    background-color: var(--surface-color);
+}
+
+.srv-card {
+    text-align: left;
+    padding: 1.5rem;
+    background-color: var(--surface-color);
+    color: var(--ink-color);
+    border: none;
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    cursor: pointer;
+    font-family: var(--font-display);
+    transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.srv-card strong {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.srv-card span {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--blue-deep);
+}
+
+.srv-card small {
+    font-size: 0.88rem;
+    color: var(--muted-color);
+    line-height: 1.4;
+}
+
+.srv-card:hover {
+    background-color: var(--bg-color);
+    box-shadow: inset 0 -3px 0 var(--purple-accent);
+}
+
+.srv-card.activo {
+    background: linear-gradient(135deg, #111111 0%, var(--purple-deep) 65%, var(--blue-deep) 100%);
+    color: var(--surface-color);
+    box-shadow: inset 0 0 0 2px var(--gold-accent);
+}
+
+.srv-card.activo span,
+.srv-card.activo small {
+    color: var(--bg-color);
+}
+
+.check-promo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: fit-content;
+    padding: 0.8rem 1.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    background-color: var(--surface-color);
+    border: 1.5px solid var(--border-color);
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.check-promo input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--purple-accent);
+    cursor: pointer;
+}
+
+.resumen,
+.ejemplos {
+    padding: 1.75rem 2rem;
+    background-color: var(--surface-color);
+    border: 1.5px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.resumen p {
+    font-size: 1.05rem;
+    color: var(--muted-color);
+}
+
+.resumen strong {
+    color: var(--ink-color);
+    font-family: var(--font-mono);
+}
+
+.resumen input[type="text"] {
+    width: 100%;
+    max-width: 460px;
+    padding: 0.8rem 1rem;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    color: var(--ink-color);
+    background-color: var(--bg-color);
+    border: 1.5px solid var(--border-color);
+    border-radius: 3px;
+}
+
+.resumen input[type="text"]:focus {
+    outline: 2px solid var(--purple-accent);
+    outline-offset: 1px;
+}
+
+.btn-wa {
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink-color);
+    background: linear-gradient(135deg, var(--gold-accent) 0%, #F4E090 100%);
+    border: 1.5px solid var(--ink-color);
+    border-radius: 3px;
+    box-shadow: 4px 4px 0px var(--ink-color);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.btn-wa:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--purple-light);
+}
+
+.ejemplos h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.ejemplos ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--muted-color);
+}
+
+.ejemplos a {
+    color: var(--blue-deep);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 820px) {
+    .cotizador {
+        padding: 1.25rem;
+    }
+
+    .srv-card {
+        border-right: none;
+    }
+
+    .resumen,
+    .ejemplos {
+        padding: 1.25rem;
+    }
+
+    .btn-wa {
+        width: 100%;
+    }
 }
