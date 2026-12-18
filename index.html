@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAR_DELI | Portafolio.</title>
+
+    <!-- Tipografías: Space Grotesk (Brutalista/Moderna) y JetBrains Mono (Técnica/Código) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Conexión a nuestra hoja de estilos -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO / NAVEGACIÓN PRINCIPAL -->
+    <header class="navbar">
+        <div class="logo">CAR_DELI</div>
+
+        <button type="button" class="menu-toggle" aria-label="Abrir o cerrar menú" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#pros-contras">01. PROS & CONTRAS</a></li>
+                <li><a href="#web">02. SITIOS WEB</a></li>
+                <li><a href="#3d">03. 3D</a></li>
+                <li><a href="#foto">04. FOTO</a></li>
+                <li><a href="#bocetos">05. BOCETOS</a></li>
+                <li><a href="#contacto">06. CONTACTO</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+        <!-- PORTADA (HERO) -->
+        <section id="inicio" class="hero">
+            <div class="hero-info">
+                <span class="tag">PORTAFOLIO MÓVIL // QR</span>
+                <h1>DISEÑO, CÓDIGO & ENTORNOS 3D.</h1>
+                <p>Pensado para abrirse directo en celular: qué sí hago, qué no tengo por ahora, webs, 3D, foto y bocetos.</p>
+            </div>
+            <!-- Aquí vivirá tu primer lienzo 3D de Three.js -->
+            <div id="canvas-hero" class="hero-3d-box">
+                <span>[ ESPACIO RESERVADO PARA ESCENA THREE.JS ]</span>
+            </div>
+        </section>
+
+        <!-- 01 // PROS & CONTRAS -->
+        <section id="pros-contras" class="section-block">
+            <div class="section-header">
+                <h2>01 // PROS & CONTRAS</h2>
+                <span>LO QUE SÍ HAGO // LO QUE NO TENGO</span>
+            </div>
+            <div class="grid-2">
+                <article class="card">
+                    <span class="card-badge">PROS // SÍ LO HAGO</span>
+                    <h3>Experiencia real y lonas listas para imprimir</h3>
+                    <p>Ya tengo experiencia armando sitios web, escenas 3D, fotografía y bocetos. En lonas y mini lonas no te digo que al 100%, pero sí las sé hacer: en un proyecto escolar reciente nos pidieron banners y mini banners —yo hago el diseño y se manda a imprimir.</p>
+                    <div id="banner-3d-viewer" style="width: 100%; height: 300px; border: 1.5px solid var(--ink-color); border-radius: 4px; background-color: var(--rustic-surface); overflow: hidden; margin-top: 0.35rem;"></div>
+                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted-color);">[ ARRASTRA PARA ROTAR EL BANNER EN 3D ]</span>
+                </article>
+
+                <article class="card">
+                    <span class="card-badge">CONTRAS // TRANSPARENCIA</span>
+                    <h3>Sin Illustrator ni Photoshop por ahora</h3>
+                    <p>Por el momento no tengo Illustrator ni Photoshop a la mano. Puedo usar alternativas y domino <strong>Canva</strong> para resolver promos, redes y piezas rápidas; si el proyecto exige Adobe, se contempla licencia aparte.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 02 // SITIOS WEB -->
+        <section id="web" class="section-block">
+            <div class="section-header">
+                <h2>02 // SITIOS WEB</h2>
+                <span>ESTÁTICO & SISTEMAS FULL-STACK</span>
+            </div>
+            <div class="grid-2 web-carousel">
+                <!-- Proyecto 1: Departamentos Cortázar (Aura Verde) -->
+                <article class="card web-project-card aura-green is-active-slide" data-url="https://car273.github.io/departamentos-cortazar/departamentos.html">
+                    <div class="project-media">
+                        <img src="assets/img/favicon.png" alt="Vista previa de Departamentos Cortázar" loading="lazy">
+                        <span class="project-open-tag">ABRIR SITIO ↗</span>
+                    </div>
+                    <span class="card-badge">FRONTEND // SITIO INFORMATIVO</span>
+                    <h3>Departamentos Cortázar</h3>
+                    <p>Sitio web estructurado enfocado en presentación visual, galería de imágenes e ilustraciones personalizadas.</p>
+                </article>
+
+                <!-- Proyecto 2: Sistema C.D.A (Aura Azul) -->
+                <article class="card web-project-card aura-blue" data-url="https://cdaboutique.infinityfree.io/login.php">
+                    <div class="project-media">
+                        <img src="assets/img/logo tipo.png" alt="Logo C.D.A" loading="lazy">
+                        <span class="project-open-tag">ABRIR SITIO ↗</span>
+                    </div>
+                    <span class="card-badge">FULL-STACK // PHP + MYSQL</span>
+                    <h3>Sistema C.D.A</h3>
+                    <p>Arquitectura web dinámica con gestión de bases de datos relacionales, lógica de servidor y control de registros.</p>
+                </article>
+
+                <!-- Controles del carrusel (solo visibles en celular) -->
+                <div class="web-carousel-controls" aria-label="Cambiar proyecto web">
+                    <button type="button" class="carousel-btn btn-green" data-slide="0" aria-label="Ver Departamentos Cortázar">
+                        ← CORTÁZAR
+                    </button>
+                    <button type="button" class="carousel-btn btn-blue" data-slide="1" aria-label="Ver Sistema C.D.A">
+                        C.D.A →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 // OBJETOS 3D -->
+        <section id="3d" class="section-block">
+            <div class="section-header">
+                <h2>03 // OBJETOS 3D</h2>
+                <span>BLENDER // MAYA // WEBGL</span>
+            </div>
+
+            <div class="model-toolbar">
+                <button type="button" class="model-btn active" data-model="galleta">
+                    01 // GALLETA (THREE.JS)
+                </button>
+                <button type="button" class="model-btn" data-model="assets/models/modelo-02.glb">
+                    02 // MODELO .GLB
+                </button>
+            </div>
+
+            <div class="viewer-container">
+                <div id="three-viewer">
+                    <span>[ VISOR INTERACTIVO 3D EN TIEMPO REAL ]</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 // FOTOGRAFÍA -->
+        <section id="foto" class="section-block">
+            <div class="section-header">
+                <h2>04 // FOTOGRAFÍA</h2>
+                <span>COMPOSICIÓN & LUZ</span>
+            </div>
+            <div class="grid-3 gallery-grid">
+                <figure class="gallery-item" data-title="Fotografía 01" data-desc="Serie fotográfica — captura y composición.">
+                    <img src="assets/img/foto-01.jpeg" alt="Fotografía 01" loading="lazy">
+                    <figcaption class="gallery-caption">01 // TOMA PRINCIPAL</figcaption>
+                </figure>
+
+                <figure class="gallery-item" data-title="Fotografía 02" data-desc="Serie fotográfica — luz y encuadre.">
+                    <img src="assets/img/foto-02.png" alt="Fotografía 02" loading="lazy">
+                    <figcaption class="gallery-caption">02 // DETALLE</figcaption>
+                </figure>
+
+                <figure class="gallery-item" data-title="Fotografía 03" data-desc="Serie fotográfica — espacio y color.">
+                    <img src="assets/img/foto-03.jpeg" alt="Fotografía 03" loading="lazy">
+                    <figcaption class="gallery-caption">03 // ESCENA</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 05 // BOCETOS -->
+        <section id="bocetos" class="section-block">
+            <div class="section-header">
+                <h2>05 // BOCETOS</h2>
+                <span>TRAZO CRUDO & CONCEPTO</span>
+            </div>
+            <div class="grid-3 gallery-grid">
+                <figure class="gallery-item" data-title="Nochebuena" data-desc="Ilustración floral de temporada.">
+                    <img src="assets/sketches/Flor.png" alt="Boceto de nochebuena" loading="lazy">
+                    <figcaption class="gallery-caption">01 // NOCHEBUENA</figcaption>
+                </figure>
+
+                <figure class="gallery-item" data-title="Cempasúchil" data-desc="Estudio de color y pétalos para ofrenda.">
+                    <img src="assets/sketches/cempasuchil.png" alt="Boceto de cempasúchil" loading="lazy">
+                    <figcaption class="gallery-caption">02 // CEMPASÚCHIL</figcaption>
+                </figure>
+
+                <figure class="gallery-item" data-title="Pan de muerto" data-desc="Trazo y volumen tradicional.">
+                    <img src="assets/sketches/pande muerto.png" alt="Boceto de pan de muerto" loading="lazy">
+                    <figcaption class="gallery-caption">03 // PAN DE MUERTO</figcaption>
+                </figure>
+
+                <figure class="gallery-item" data-title="Vela" data-desc="Composición con vaso y flama.">
+                    <img src="assets/sketches/vela.png" alt="Boceto de vela" loading="lazy">
+                    <figcaption class="gallery-caption">04 // VELA</figcaption>
+                </figure>
+
+                <figure class="gallery-item" data-title="Logotipo C.D.A" data-desc="Volumen azul aplicado a identidad.">
+                    <img src="assets/sketches/logo tipo.png" alt="Logotipo C.D.A" loading="lazy">
+                    <figcaption class="gallery-caption">05 // LOGO C.D.A</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 06 // CONTACTO -->
+        <section id="contacto" class="section-block">
+            <div class="section-header">
+                <h2>06 // CONTACTO</h2>
+                <span>CANALES DIRECTOS</span>
+            </div>
+            <div class="contact-simple">
+                <a href="mailto:isaicorcia5@gmail.com?subject=Portafolio%20CAR_DELI" class="contact-item">
+                    <span class="contact-label">CORREO</span>
+                    <strong class="contact-value">isaicorcia5@gmail.com</strong>
+                </a>
+
+                <a href="https://www.instagram.com/Car_deli/" target="_blank" rel="noopener noreferrer" class="contact-item">
+                    <span class="contact-label">INSTAGRAM</span>
+                    <strong class="contact-value">@Car_deli</strong>
+                </a>
+
+                <a href="https://wa.me/525555195012?text=Hola%20Isai%2C%20vi%20tu%20portafolio%20CAR_DELI" target="_blank" rel="noopener noreferrer" class="contact-item">
+                  <span class="contact-label">WHATSAPP</span>
+                  <strong class="contact-value">+52 55 5519 5012</strong>
+                </a>
+
+            </div>
+
+      </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+        <p>© 2026 CAR_DELI — TODOS LOS DERECHOS RESERVADOS.</p>
+    </footer>
+
+    <!-- Conexión a nuestros scripts -->
+    <script src="js/main.js"></script>
+    <script type="module" src="js/three-scene.js"></script>
+</body>
+</html>
